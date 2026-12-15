@@ -8,6 +8,8 @@ import { Badge, Button, Card, EmptyState, StatusBadge, Tabs } from '../component
 import { ProductArt } from '../components/ProductArt.tsx'
 import { SalesChart } from '../components/SalesChart.tsx'
 import { ProductForm } from '../components/ProductForm.tsx'
+import { Mascot, useTip } from '../components/Mascot.tsx'
+import type { Pose } from '../components/Mascot.tsx'
 import { ReceiptModal } from '../components/Receipt.tsx'
 import { dailySeries, hourlySeries, summarize } from '../lib/report.ts'
 import { addDays, endOfDay, formatNumber, formatRupiah, formatTime, startOfDay } from '../lib/format.ts'
@@ -51,6 +53,15 @@ export function Dashboard() {
   }, [state.sales, period])
   const periodTotal = chart.reduce((s, p) => s + p.omzet, 0)
   const health = useMemo(() => computeHealth(state), [state])
+  const hour = new Date().getHours()
+  const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam'
+  const [tip, nextTip] = useTip()
+  const heroPose = ({ good: 'selamat-datang', attention: 'semangat', action: 'kerjo-dulu' } as const)[health.level] satisfies Pose
+  const heroText = health.level === 'action'
+    ? `Ada ${restock.length} produk perlu diurus${outCount ? ` (${outCount} sudah habis)` : ''}. Kerjo dulu yuk, mulai dari rekomendasi restok.`
+    : health.level === 'attention'
+      ? `${state.settings.name} lumayan sehat, tapi ada ${restock.length} produk yang perlu dipantau. Semangat!`
+      : `${state.settings.name} dalam kondisi prima. Hari ini sudah ${today.count} transaksi.`
   const recent = [...completedSales].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6)
 
   const actions = [
@@ -62,17 +73,27 @@ export function Dashboard() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">Halo, {state.settings.owner} 👋</h1>
-          <p className="text-sm text-ink-soft">Ini kondisi {state.settings.name} saat ini.</p>
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-50 via-cream-50 to-amber-soft p-5 ring-1 ring-line sm:p-8">
+        <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-brand-100/70 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-amber-soft blur-3xl" aria-hidden />
+        <div className="relative grid items-center gap-2 md:grid-cols-[1fr_auto] md:gap-8">
+          <div className="order-2 md:order-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-brand-700 ring-1 ring-line">Rara · kasir {state.settings.name}</span>
+            <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{greeting},<br /><span className="text-brand-600">{state.settings.owner}!</span></h1>
+            <p className="mt-3 max-w-xl text-base text-ink-soft sm:text-lg">{heroText}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {actions.map((a) => (
+                <Button key={a.label} variant={a.primary ? 'primary' : 'secondary'} icon={<a.icon className="size-4" />} onClick={a.onClick}>{a.label}</Button>
+              ))}
+            </div>
+            <p className="mt-5 max-w-xl rounded-2xl bg-white/70 px-4 py-2.5 text-sm text-ink-soft ring-1 ring-line"><b className="text-brand-700">Tips Rara:</b> {tip} <button type="button" onClick={nextTip} className="font-semibold text-brand-700 underline-offset-2 hover:underline">Tips lain</button></p>
+          </div>
+          <button type="button" onClick={nextTip} aria-label="Colek Rara untuk tips lain" className="order-1 mx-auto cursor-pointer rounded-3xl md:order-2">
+            <span className="md:hidden"><Mascot pose={heroPose} size={200} /></span>
+            <span className="hidden md:block"><Mascot pose={heroPose} size={320} /></span>
+          </button>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {actions.map((a) => (
-            <Button key={a.label} variant={a.primary ? 'primary' : 'secondary'} size="sm" icon={<a.icon className="size-4" />} onClick={a.onClick}>{a.label}</Button>
-          ))}
-        </div>
-      </div>
+      </section>
 
       <Card className={`flex flex-col gap-3 border-l-4 p-4 sm:flex-row sm:items-start ${{ good: 'border-l-brand-500', attention: 'border-l-amber-400', action: 'border-l-red-400' }[health.level]}`}>
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${{ good: 'bg-brand-50 text-brand-600', attention: 'bg-amber-soft text-amber-700', action: 'bg-red-soft text-red-600' }[health.level]}`}><Activity className="size-5" /></span>
@@ -110,7 +131,7 @@ export function Dashboard() {
             <h2 className="font-bold">Restock Alert</h2>
             <Badge tone={restock.length ? 'low' : 'ok'}>{restock.length} produk</Badge>
           </div>
-          {restock.length === 0 ? <EmptyState title="Semua stok aman" text="Tidak ada produk di bawah batas minimum." /> : (
+          {restock.length === 0 ? <EmptyState pose="beres" title="Semua stok aman" text="Tidak ada produk di bawah batas minimum." /> : (
             <ul className="scroll-thin -mx-1 max-h-[22rem] flex-1 space-y-1 overflow-y-auto px-1">
               {restock.slice(0, 8).map((p) => {
                 const st = p.stock === 0 ? 'out' : p.stock <= Math.floor(p.minStock / 2) ? 'critical' : 'low'

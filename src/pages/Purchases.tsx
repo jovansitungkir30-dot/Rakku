@@ -94,7 +94,7 @@ export function PurchasesPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Pembelian Barang" subtitle="Catat barang masuk dari supplier — stok & rak langsung bertambah." />
+      <PageHeader title="Pembelian Barang" subtitle="Catat barang masuk dari supplier — stok & rak langsung bertambah." pose="pakai-kantong" say="Barang datang? Catat dulu di sini, baru masuk rak." />
 
       <Card className="p-5">
         <h2 className="mb-4 font-bold">Pembelian Baru</h2>

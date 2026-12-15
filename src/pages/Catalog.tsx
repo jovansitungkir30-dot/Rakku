@@ -71,6 +71,8 @@ export function CatalogPage() {
       <PageHeader
         title="Katalog Produk"
         subtitle={`${state.products.length} produk terdaftar`}
+        pose="cek-harga"
+        say="Cek harga dan stok semua barang di sini, atau pindai barcode-nya."
         actions={<Button icon={<Plus className="size-4" />} onClick={() => setForm({ open: true, product: null })}>Tambah Produk</Button>}
       />
 

@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { Mascot } from './Mascot.tsx'
+import type { Pose } from './Mascot.tsx'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, animate, motion } from 'framer-motion'
@@ -310,10 +312,10 @@ export function AnimatedNumber({ value, format = (n: number) => String(Math.roun
 }
 
 /* ---------- Empty state ---------- */
-export function EmptyState({ title, text, action }: { title: string; text?: string; action?: ReactNode }) {
+export function EmptyState({ title, text, action, pose }: { title: string; text?: string; action?: ReactNode; pose?: Pose }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <svg viewBox="0 0 160 110" className="mb-4 w-40" aria-hidden>
+      {pose ? <Mascot pose={pose} size={210} className="mb-2" /> : <svg viewBox="0 0 160 110" className="mb-4 w-40" aria-hidden>
         <rect x="14" y="10" width="132" height="6" rx="3" fill="#e3d8bf" />
         <rect x="14" y="48" width="132" height="6" rx="3" fill="#e3d8bf" />
         <rect x="14" y="86" width="132" height="6" rx="3" fill="#e3d8bf" />
@@ -324,7 +326,7 @@ export function EmptyState({ title, text, action }: { title: string; text?: stri
         <rect x="100" y="28" width="20" height="20" rx="4" fill="#d6f2e2" strokeDasharray="3 3" stroke="#7dcfa8" fillOpacity=".4" />
         <rect x="40" y="62" width="20" height="24" rx="4" fill="#fde8e6" />
         <rect x="82" y="68" width="34" height="18" rx="4" fill="#efe8d7" strokeDasharray="3 3" stroke="#e3d8bf" />
-      </svg>
+      </svg>}
       <h3 className="font-bold">{title}</h3>
       {text && <p className="mt-1 max-w-sm text-sm text-ink-soft">{text}</p>}
       {action && <div className="mt-4">{action}</div>}
@@ -332,12 +334,16 @@ export function EmptyState({ title, text, action }: { title: string; text?: stri
   )
 }
 
-export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
+export function PageHeader({ title, subtitle, actions, pose, say }: { title: string; subtitle?: string; actions?: ReactNode; pose?: Pose; say?: string }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">{title}</h1>
-        {subtitle && <p className="mt-0.5 text-sm text-ink-soft">{subtitle}</p>}
+      <div className="flex items-center gap-3">
+        {pose && <Mascot pose={pose} size={120} className="hidden sm:block" />}
+        <div>
+          <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">{title}</h1>
+          {subtitle && <p className="mt-0.5 text-sm text-ink-soft">{subtitle}</p>}
+          {say && <p className="mt-1.5 inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">“{say}”</p>}
+        </div>
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>

@@ -60,7 +60,7 @@ export function AnalyticsPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Analitik Produk" subtitle="Performa produk dari transaksi penjualan yang sebenarnya." />
+      <PageHeader title="Analitik Produk" subtitle="Performa produk dari transaksi penjualan yang sebenarnya." pose="berikutnya" say="Berikutnya: lihat mana yang laris dan mana yang jalan di tempat." />
       <Card className="flex flex-wrap items-center gap-3 p-3">
         <div className="flex gap-1.5">{([['7d', '7 hari'], ['30d', '30 hari'], ['all', 'Semua']] as const).map(([k, l]) => <Chip key={k} active={period === k} onClick={() => setPeriod(k)}>{l}</Chip>)}</div>
         <select className="input max-w-xs" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Kategori">

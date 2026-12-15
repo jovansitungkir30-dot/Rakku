@@ -40,7 +40,7 @@ export function ExpiryPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Kedaluwarsa" subtitle={`${tracked} produk dilacak tanggal kedaluwarsanya. Aktifkan di form produk, lalu isi tanggal saat mencatat pembelian.`} />
+      <PageHeader title="Kedaluwarsa" subtitle={`${tracked} produk dilacak tanggal kedaluwarsanya. Aktifkan di form produk, lalu isi tanggal saat mencatat pembelian.`} pose="kerjo-dulu" say="Barang mau kedaluwarsa? Rara ingatkan sebelum terlambat." />
       <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ id: 'active', label: 'Batch Aktif' }, { id: 'history', label: 'Riwayat Dikeluarkan' }]} />
 
       {tab === 'active' && (
@@ -55,7 +55,7 @@ export function ExpiryPage() {
           </div>
           <Card className="overflow-x-auto p-4">
             {shown.length === 0 ? (
-              <EmptyState title="Tidak ada batch" text={tracked ? 'Tidak ada batch pada filter ini.' : 'Belum ada produk yang dilacak. Centang "Lacak kedaluwarsa" pada form produk.'} />
+              <EmptyState pose="beres" title="Tidak ada batch" text={tracked ? 'Tidak ada batch pada filter ini.' : 'Belum ada produk yang dilacak. Centang "Lacak kedaluwarsa" pada form produk.'} />
             ) : (
               <table className="w-full min-w-[36rem] text-sm">
                 <thead><tr className="border-b border-line text-left text-xs text-ink-mute"><th className="pb-2 font-semibold">Produk</th><th className="pb-2 font-semibold">Kedaluwarsa</th><th className="pb-2 text-right font-semibold">Sisa</th><th className="pb-2 pl-4 font-semibold">Status</th><th className="pb-2" /></tr></thead>

@@ -5,6 +5,7 @@ import { useStore } from '../store/StoreContext.tsx'
 import { useToast } from '../store/Toast.tsx'
 import { Button, Card, Chip, EmptyState, IconButton, Modal, NumberInput, SearchInput, StatusBadge, cn } from '../components/ui.tsx'
 import { ProductArt } from '../components/ProductArt.tsx'
+import { Mascot } from '../components/Mascot.tsx'
 import { ReceiptModal } from '../components/Receipt.tsx'
 import { BarcodeScanner } from '../components/BarcodeScanner.tsx'
 import { PAYMENT_METHODS, calcChange, calcDiscount, calcSubtotal, calcTotal, cashSuggestions, stockStatus } from '../lib/calc.ts'
@@ -121,7 +122,7 @@ export function PosPage() {
 
       <div className="scroll-thin min-h-[9rem] flex-1 overflow-y-auto px-3 py-2">
         {lines.length === 0 ? (
-          <EmptyState title="Keranjang kosong" text="Ketuk produk di sebelah kiri untuk menambahkannya." />
+          <EmptyState pose="berikutnya" title="Berikutnya!" text="Keranjang masih kosong. Ketuk produk di sebelah kiri atau pindai barcode." />
         ) : (
           <ul className="space-y-1.5">
             <AnimatePresence initial={false}>
@@ -269,6 +270,10 @@ export function PosPage() {
         footer={<><Button variant="secondary" onClick={() => setConfirm(false)}>Periksa Lagi</Button><Button onClick={pay}>Selesaikan Transaksi</Button></>}
       >
         <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2 rounded-2xl bg-cream-50 pr-3 ring-1 ring-line">
+            <Mascot pose={payment === 'Tunai' ? (change > 0 ? 'kembaliannya' : 'bayar-tunai') : 'beres'} size={110} />
+            <p className="text-xs font-semibold text-ink-soft">{payment === 'Tunai' ? (change > 0 ? `Jangan lupa kembaliannya ${formatRupiah(change)}, ya!` : 'Uang pas, tinggal diterima. Cek totalnya dulu.') : 'Pembayaran non-tunai. Pastikan notifikasi pembayaran sudah masuk.'}</p>
+          </div>
           <div className="flex justify-between"><span className="text-ink-soft">Jumlah item</span><b>{itemCount}</b></div>
           <div className="flex justify-between"><span className="text-ink-soft">Metode</span><b>{payment}</b></div>
           {discount > 0 && <div className="flex justify-between"><span className="text-ink-soft">Diskon</span><b>-{formatRupiah(discount)}</b></div>}
@@ -280,8 +285,9 @@ export function PosPage() {
       <Modal open={!!done && !receipt} onClose={() => setDone(null)} size="sm">
         {done && (
           <div className="text-center">
-            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', damping: 12 }} className="mx-auto mb-3 grid size-16 place-items-center rounded-full bg-brand-50 text-brand-600"><CheckCircle2 className="size-9" /></motion.div>
-            <h3 className="text-lg font-extrabold">Transaksi Berhasil!</h3>
+            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', damping: 12 }} className="-mb-1 flex justify-center"><Mascot pose="mokaseh" size={190} /></motion.div>
+            <h3 className="flex items-center justify-center gap-1.5 text-lg font-extrabold"><CheckCircle2 className="size-5 text-brand-600" />Transaksi Berhasil!</h3>
+            <p className="text-sm font-semibold text-brand-700">Mokaseh, sudah belanja di {state.settings.name}!</p>
             <p className="font-mono text-xs text-ink-mute">{done.number}</p>
             <div className="mt-4 rounded-2xl bg-cream-50 p-4 ring-1 ring-line">
               <div className="text-xs text-ink-soft">Total dibayar</div>

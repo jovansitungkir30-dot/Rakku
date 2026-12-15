@@ -49,7 +49,7 @@ export function OpnamePage() {
 
   return (
     <div className="space-y-4 pb-28">
-      <PageHeader title="Stok Opname" subtitle="Bandingkan stok sistem dengan hitungan fisik. Stok baru berubah setelah Anda mengonfirmasi." />
+      <PageHeader title="Stok Opname" subtitle="Bandingkan stok sistem dengan hitungan fisik. Stok baru berubah setelah Anda mengonfirmasi." pose="semangat" say="Hitung rak dengan teliti, ya. Semangat!" />
 
       <Card className="grid gap-3 p-3 sm:grid-cols-[1fr_14rem_auto] sm:items-center">
         <SearchInput value={q} onChange={setQ} placeholder="Cari produk atau SKU…" />

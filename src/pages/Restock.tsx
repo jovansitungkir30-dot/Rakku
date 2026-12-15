@@ -45,7 +45,7 @@ export function RestockPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Rekomendasi Restok" subtitle="Dihitung dari stok, minimum stok, dan rata-rata penjualan 14 hari terakhir (berbasis aturan, bukan AI)." />
+      <PageHeader title="Rekomendasi Restok" subtitle="Dihitung dari stok, minimum stok, dan rata-rata penjualan 14 hari terakhir (berbasis aturan, bukan AI)." pose="kerjo-dulu" say="Kerjo dulu! Ini daftar barang yang perlu dibeli sebelum kehabisan." />
 
       <Card className="grid gap-3 p-4 sm:grid-cols-[1fr_1fr_2fr] sm:items-end">
         <Field label="Cakupan kebutuhan (hari)"><NumberInput value={state.settings.coverDays} onChange={(v) => setNum('coverDays', v)} /></Field>
@@ -70,7 +70,7 @@ export function RestockPage() {
       {picked.size > 0 && <p className="text-xs text-ink-soft">Perkiraan biaya {picked.size} produk terpilih: <b>{formatRupiah(est([...picked]))}</b> (jumlah minimum × modal saat ini).</p>}
 
       {shown.length === 0 ? (
-        <Card><EmptyState title="Tidak ada rekomendasi" text="Semua stok cukup untuk kebutuhan beberapa hari ke depan." /></Card>
+        <Card><EmptyState pose="beres" title="Tidak ada rekomendasi" text="Semua stok cukup untuk kebutuhan beberapa hari ke depan." /></Card>
       ) : (
         <div className="grid gap-3 lg:grid-cols-2">
           {shown.map((r) => {

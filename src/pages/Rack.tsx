@@ -456,6 +456,8 @@ export function RackPage() {
       <PageHeader
         title="Rak Interaktif"
         subtitle="Lihat Rak, Pantau Stok, Kelola Warung. Klik produk untuk detail."
+        pose="beres"
+        say="Rak rapi, hati tenang. Isi lemari ini selalu sama dengan stok asli."
         actions={
           <>
             <Button variant={edit ? 'primary' : 'secondary'} icon={<LayoutGrid className="size-4" />} onClick={() => setEdit((e) => !e)}>{edit ? 'Selesai Mengatur' : 'Atur Rak'}</Button>

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# foto sumber maskot (versi kecil ada di public/mascot)
+foto
