@@ -6,6 +6,7 @@ import { useToast } from '../store/Toast.tsx'
 import { Button, Card, Chip, EmptyState, IconButton, Modal, NumberInput, SearchInput, StatusBadge, cn } from '../components/ui.tsx'
 import { ProductArt } from '../components/ProductArt.tsx'
 import { Mascot } from '../components/Mascot.tsx'
+import { CartTrolley } from '../components/CartTrolley.tsx'
 import { ReceiptModal } from '../components/Receipt.tsx'
 import { BarcodeScanner } from '../components/BarcodeScanner.tsx'
 import { PAYMENT_METHODS, calcChange, calcDiscount, calcSubtotal, calcTotal, cashSuggestions, stockStatus } from '../lib/calc.ts'
@@ -113,16 +114,19 @@ export function PosPage() {
     toast(`Transaksi ${r.data.number} berhasil`)
   }
 
-  const cartPanel = (
-    <div className="flex h-full flex-col">
+  const trolleyLines = lines.map((l) => ({ id: l.p.id, name: l.p.name, kind: catById.get(l.p.categoryId)?.kind ?? 'box', image: l.p.image, qty: l.qty }))
+
+  const cartHead = (
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <h2 className="flex items-center gap-2 font-bold"><ShoppingBag className="size-4 text-brand-600" />Keranjang <span className="text-sm font-normal text-ink-mute">({itemCount} item)</span></h2>
         {lines.length > 0 && <Button size="sm" variant="ghost" onClick={() => setCart({})}>Kosongkan</Button>}
       </div>
+  )
 
+  const cartLines = (
       <div className="scroll-thin min-h-[9rem] flex-1 overflow-y-auto px-3 py-2">
         {lines.length === 0 ? (
-          <EmptyState pose="berikutnya" title="Berikutnya!" text="Keranjang masih kosong. Ketuk produk di sebelah kiri atau pindai barcode." />
+          <EmptyState pose="berikutnya" title="Berikutnya!" text="Keranjang masih kosong. Ketuk produk di sebelah kanan atau pindai barcode." />
         ) : (
           <ul className="space-y-1.5">
             <AnimatePresence initial={false}>
@@ -145,7 +149,9 @@ export function PosPage() {
           </ul>
         )}
       </div>
+  )
 
+  const cartPay = (
       <div className="space-y-3 border-t border-line p-4">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-ink-soft">Diskon</span>
@@ -190,15 +196,45 @@ export function PosPage() {
         <Button size="lg" className="w-full" disabled={!canPay} onClick={() => setConfirm(true)} icon={<CheckCircle2 className="size-5" />}>Bayar {lines.length > 0 && formatRupiah(total)}</Button>
         <p className="text-center text-[11px] text-ink-mute">Pintasan: F2 cari · F4 barcode · F9 bayar</p>
       </div>
+  )
+
+  // lembar keranjang untuk layar kecil
+  const cartPanel = (
+    <div className="flex h-full flex-col">
+      {cartHead}
+      <div className="shrink-0 overflow-hidden border-b border-line bg-gradient-to-b from-brand-50 to-cream-50 pt-3">
+        <CartTrolley count={itemCount} lines={trolleyLines} />
+      </div>
+      {cartLines}
+      {cartPay}
     </div>
   )
 
+  // layar lebar: troli besar jadi tampilan utama
+  const cartMain = (
+    <Card className="@container overflow-hidden">
+      {cartHead}
+      <div className="border-b border-line bg-gradient-to-b from-brand-100/70 via-brand-50 to-cream-50 px-4 pt-5">
+        <CartTrolley count={itemCount} lines={trolleyLines} />
+      </div>
+      <div className="grid @2xl:grid-cols-[1fr_21rem]">
+        <div className="flex max-h-[26rem] min-h-0 flex-col overflow-y-auto">{cartLines}</div>
+        <div className="@2xl:border-l @2xl:border-line">{cartPay}</div>
+      </div>
+    </Card>
+  )
+
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_24rem] xl:grid-cols-[1fr_26rem]">
-      <div className="min-w-0">
-        <div className="mb-3 flex flex-col gap-3 sm:flex-row">
-          <SearchInput value={q} onChange={setQ} placeholder="Cari produk atau SKU… (F2)" className="sm:max-w-sm sm:flex-1" inputRef={searchRef} />
-          <form className="flex gap-2 sm:max-w-xs sm:flex-1" onSubmit={(e) => { e.preventDefault(); scan(code) }}>
+    <div className="grid gap-5 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_24rem]">
+      {/* kiri (layar lebar): troli besar */}
+      <section className="hidden min-w-0 lg:block">{cartMain}</section>
+
+      {/* kanan: pilih produk, versi ringkas */}
+      <div className="scroll-thin min-w-0 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6.5rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
+        <div className="lg:sticky lg:top-0 lg:z-10 lg:bg-cream-50 lg:pb-1">
+        <div className="mb-3 flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <SearchInput value={q} onChange={setQ} placeholder="Cari produk atau SKU… (F2)" className="sm:max-w-sm sm:flex-1 lg:max-w-none" inputRef={searchRef} />
+          <form className="flex gap-2 sm:max-w-xs sm:flex-1 lg:max-w-none" onSubmit={(e) => { e.preventDefault(); scan(code) }}>
             <div className="relative flex-1">
               <ScanLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-mute" />
               <input ref={codeRef} className="input pl-9" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Barcode + Enter (F4)" aria-label="Barcode" inputMode="numeric" />
@@ -210,11 +246,12 @@ export function PosPage() {
           <Chip active={cat === 'all'} onClick={() => setCat('all')}>Semua</Chip>
           {state.categories.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(c.id)}>{c.name}</Chip>)}
         </div>
+        </div>
 
         {products.length === 0 ? (
           <Card><EmptyState title="Produk tidak ditemukan" text="Coba kata kunci lain atau pilih kategori berbeda." /></Card>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 lg:gap-2">
             {products.map((p) => {
               const inCart = cart[p.id] ?? 0
               const left = p.stock - inCart
@@ -225,11 +262,11 @@ export function PosPage() {
                   whileTap={out ? undefined : { scale: 0.96 }}
                   onClick={() => add(p)}
                   disabled={out}
-                  className={cn('relative flex flex-col rounded-2xl border bg-white p-3 text-left shadow-soft transition', out ? 'cursor-not-allowed opacity-55' : 'hover:border-brand-300 hover:shadow-lift', inCart > 0 ? 'border-brand-500 ring-2 ring-brand-100' : 'border-line')}
+                  className={cn('relative flex flex-col rounded-2xl border bg-white p-3 text-left lg:p-2 shadow-soft transition', out ? 'cursor-not-allowed opacity-55' : 'hover:border-brand-300 hover:shadow-lift', inCart > 0 ? 'border-brand-500 ring-2 ring-brand-100' : 'border-line')}
                 >
                   {inCart > 0 && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} key={inCart} className="absolute right-2 top-2 grid size-6 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white">{inCart}</motion.span>}
-                  <div className="mb-2 grid h-20 place-items-center rounded-xl bg-cream-50">
-                    <ProductArt name={p.name} kind={catById.get(p.categoryId)?.kind ?? 'box'} image={p.image} size={60} ghost={out} />
+                  <div className="mb-2 grid h-20 place-items-center rounded-xl bg-cream-50 lg:mb-1.5 lg:h-14">
+                    <ProductArt name={p.name} kind={catById.get(p.categoryId)?.kind ?? 'box'} image={p.image} size={60} ghost={out} className="lg:size-11!" />
                   </div>
                   <div className="line-clamp-2 min-h-8 text-[13px] font-semibold leading-4">{p.name}</div>
                   <div className="mt-1 text-sm font-extrabold text-brand-700">{formatRupiah(p.price)}</div>
@@ -243,11 +280,6 @@ export function PosPage() {
           </div>
         )}
       </div>
-
-      {/* desktop cart */}
-      <aside className="hidden lg:block">
-        <Card className="sticky top-20 flex max-h-[calc(100dvh-7rem)] min-h-[34rem] flex-col overflow-y-auto">{cartPanel}</Card>
-      </aside>
 
       {/* mobile cart bar + sheet */}
       <div className="fixed inset-x-3 bottom-[4.5rem] z-40 lg:hidden">
