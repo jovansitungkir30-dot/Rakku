@@ -95,6 +95,7 @@ Aplikasi tidak memerlukan login, jadi tidak ada akun demonstrasi. Data demo suda
 - TypeScript: Apache-2.0.
 - Ikon Lucide: ISC.
 - Font Plus Jakarta Sans: OFL-1.1.
+- Gambar maskot Rara (`public/mascot/`): dibuat dengan AI (Google Gemini).
 - Lisensi kode karya: [MIT](LICENSE).
 
 ---
