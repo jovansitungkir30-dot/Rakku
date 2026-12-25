@@ -4,9 +4,9 @@
 
 **Kategori:** A
 
-**Tim:** [Nama Tim]
+**Tim:** Make Mama Proud
 
-**Perguruan Tinggi:** [Nama Perguruan Tinggi]
+**Perguruan Tinggi:** Politeknik Siber dan Sandi Negara
 
 **Status proyek:** Dalam pengembangan
 
@@ -39,7 +39,7 @@ Pilih **satu** kategori yang sesuai:
 
 - Teknologi frontend: HTML, CSS, TypeScript, React 19, Vite, Tailwind CSS v4, React Router, Recharts, Framer Motion, Lucide Icons.
 - Sumber data: Data simulasi (toko demo "Warung Berkah") yang disimpan di LocalStorage browser.
-- Hosting: [Nama layanan].
+- Hosting: Vercel.
 
 ## 5. Alur Pengguna
 
@@ -71,9 +71,9 @@ Buka alamat yang muncul di terminal (biasanya `http://localhost:5173`).
 
 ## 8. Tautan Karya
 
-- **Website yang sudah di-deploy:** [https://...]
+- **Website yang sudah di-deploy:** https://rakku-gxub.vercel.app/
 - **Repository source code:** https://github.com/jovansitungkir30-dot/rakku
-- **Video demo (maksimal 3 menit):** [https://...]
+- **Video demo (maksimal 3 menit):** https://drive.google.com/drive/folders/1BRRooWcqDmWgTkBseyNKQVaLvBVxx9S7
 - **Dokumen ringkasan PDF (3 sampai 5 halaman):** [Tautan atau nama file]
 
 Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
@@ -84,7 +84,10 @@ Aplikasi tidak memerlukan login, jadi tidak ada akun demonstrasi. Data demo suda
 
 ## 10. Tim Pengembang
 
-[Nama anggota tim]
+- Jovan Diego Benedictus Situngkir (Ketua)
+- Freddy Matius Herdian Hutasoit
+- Cavin Agustinus Sitorus
+- Johanes Enda Panahatan Simorangkir
 
 ## 11. Lisensi dan Atribusi
 
