@@ -141,8 +141,8 @@ Pengujian logika bisnis (pakai Node.js 24):
 
 | Perintah | Yang diuji | Hasil |
 | --- | --- | --- |
-| `node scripts/verify.ts` | Checkout, pembelian, status stok, pembatalan | 10 kelompok lulus |
-| `node scripts/verify2.ts` | Opname, barcode, data demo, restok, tata rak | 6 kelompok lulus |
+| `node scripts/verify.ts` | Checkout, pembelian, status stok, pembatalan | 10 pengecekan lulus |
+| `node scripts/verify2.ts` | Opname, barcode, data demo, restok, tata rak | 6 pengecekan lulus |
 | `node scripts/seed-times.ts` | Data demo di berbagai jam | Konsisten |
 
 ## 8. Tautan Karya
