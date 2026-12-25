@@ -74,7 +74,7 @@ Buka alamat yang muncul di terminal (biasanya `http://localhost:5173`).
 - **Website yang sudah di-deploy:** https://rakku-gxub.vercel.app/
 - **Repository source code:** https://github.com/jovansitungkir30-dot/rakku
 - **Video demo (maksimal 3 menit):** https://drive.google.com/drive/folders/1BRRooWcqDmWgTkBseyNKQVaLvBVxx9S7
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** [Tautan atau nama file]
+- **Dokumen ringkasan PDF (3 sampai 5 halaman):** Sudah dikumpulkan melalui formulir pengumpulan karya resmi
 
 Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
 
@@ -95,8 +95,7 @@ Aplikasi tidak memerlukan login, jadi tidak ada akun demonstrasi. Data demo suda
 - TypeScript: Apache-2.0.
 - Ikon Lucide: ISC.
 - Font Plus Jakarta Sans: OFL-1.1.
-- Maskot Rara (`public/mascot/`): [sumber atau pembuat gambar].
-- Lisensi karya: [lisensi yang dipilih tim].
+- Lisensi kode karya: [MIT](LICENSE).
 
 ---
 
