@@ -8,7 +8,7 @@
 
 **Perguruan Tinggi:** Politeknik Siber dan Sandi Negara
 
-**Status proyek:** Dalam pengembangan
+**Status proyek:** Siap dinilai
 
 ## 1. Ringkasan Proyek
 
@@ -67,7 +67,7 @@ Buka alamat yang muncul di terminal (biasanya `http://localhost:5173`).
 | Buka menu utama | Halaman tujuan tampil | Menu Kasir dibuka dari Beranda dan halaman tampil | Lulus |
 | Coba fitur utama | Hasil sesuai tugas pengguna | Transaksi tunai berhasil, stok Aqua turun dari 96 ke 95 | Lulus |
 | Navigasi papan ketik | Fokus dapat diikuti | Garis fokus terlihat saat `Tab`, `Enter` membuka halaman Kasir | Lulus |
-| Tampilan mobile | Antarmuka responsif | Di lebar 390 px, Beranda, Kasir, dan Analitik masih bisa tergeser ke samping | Belum |
+| Tampilan mobile | Antarmuka responsif | Di lebar 390 px, semua halaman menu pas di layar tanpa tergeser ke samping | Lulus |
 
 ## 8. Tautan Karya
 

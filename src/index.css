@@ -38,21 +38,24 @@ body {
 * { -webkit-tap-highlight-color: transparent; }
 ::selection { background: var(--color-brand-200); }
 
-.input {
-  width: 100%;
-  border: 1px solid var(--color-line);
-  background: #fff;
-  border-radius: 0.75rem;
-  padding: 0.55rem 0.8rem;
-  font-size: 0.875rem;
-  color: var(--color-ink);
-  outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+/* di dalam layer agar utility Tailwind (pl-9, py-1.5, dst.) bisa menimpa */
+@layer components {
+  .input {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input::placeholder { color: var(--color-ink-mute); }
+  .input:focus { border-color: var(--color-brand-500); box-shadow: 0 0 0 3px rgb(31 154 106 / 0.15); }
+  .input.invalid { border-color: #e0584b; box-shadow: 0 0 0 3px rgb(224 88 75 / 0.12); }
+  .input:disabled { background: var(--color-cream-100); color: var(--color-ink-mute); }
 }
-.input::placeholder { color: var(--color-ink-mute); }
-.input:focus { border-color: var(--color-brand-500); box-shadow: 0 0 0 3px rgb(31 154 106 / 0.15); }
-.input.invalid { border-color: #e0584b; box-shadow: 0 0 0 3px rgb(224 88 75 / 0.12); }
-.input:disabled { background: var(--color-cream-100); color: var(--color-ink-mute); }
 
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scroll-thin::-webkit-scrollbar-thumb { background: var(--color-cream-300); border-radius: 8px; }
@@ -68,7 +71,7 @@ body {
   opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 60;
 }
 [data-tip]:hover::after { opacity: 1; transform: translateX(-50%); }
-@media (hover: none) { [data-tip]::after { display: none; } }
+@media (hover: none), (max-width: 1023px) { [data-tip]::after { display: none; } }
 
 /* stock animations */
 @keyframes soft-pulse {

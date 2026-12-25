@@ -217,7 +217,7 @@ export function PosPage() {
       <div className="border-b border-line bg-gradient-to-b from-brand-100/70 via-brand-50 to-cream-50 px-4 pt-5">
         <CartTrolley count={itemCount} lines={trolleyLines} />
       </div>
-      <div className="grid @2xl:grid-cols-[1fr_21rem]">
+      <div className="grid grid-cols-1 @2xl:grid-cols-[1fr_21rem]">
         <div className="flex max-h-[26rem] min-h-0 flex-col overflow-y-auto">{cartLines}</div>
         <div className="@2xl:border-l @2xl:border-line">{cartPay}</div>
       </div>
@@ -225,7 +225,7 @@ export function PosPage() {
   )
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_24rem]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_24rem]">
       {/* kiri (layar lebar): troli besar */}
       <section className="hidden min-w-0 lg:block">{cartMain}</section>
 

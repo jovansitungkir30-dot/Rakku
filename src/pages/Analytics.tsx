@@ -76,12 +76,12 @@ export function AnalyticsPage() {
         <Kpi icon={Ban} label="Tanpa Penjualan" value={`${noSales.length} produk`} hint="Tidak laku pada periode ini" tone="bg-red-soft text-red-600" />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="p-5"><h2 className="mb-3 font-bold">Produk Terlaris (unit)</h2><Bars data={best.slice(0, 8).map((r) => ({ name: r.p.name, v: r.s.qty }))} fmt={(n) => `${formatNumber(n)} unit`} color="#1f9a6a" /></Card>
         <Card className="p-5"><h2 className="mb-3 font-bold">Paling Menguntungkan (laba kotor)</h2><Bars data={profitable.slice(0, 8).map((r) => ({ name: r.p.name, v: r.s.profit }))} fmt={formatRupiah} color="#0e7490" /></Card>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="p-5">
           <h2 className="mb-3 flex items-center gap-2 font-bold"><Snail className="size-4 text-amber-600" />Perputaran Lambat</h2>
           {slow.length === 0 ? <EmptyState title="Belum ada data" /> : (
